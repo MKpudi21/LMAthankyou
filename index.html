@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<style>
+
+.chapter {
+  background:
+  linear-gradient(
+  180deg,
+  #08101f 0%,
+  #0b1020 40%,
+  #101938 100%
+  );
+  width:min(1000px,92%);
+  border:3px solid #2b3c6d;
+  border-radius:20px;
+  padding:35px;
+  color:#eef3ff;
+  margin:25px auto;
+  font-family:inherit;
+  backdrop-filter: blur(4px);
+}
+
+.chapter h2 {
+  color:#8fb3ff;
+  font-size:2rem;
+  margin-bottom:25px;
+}
+
+.chapter p {
+  line-height:1.9;
+  font-size:1.15rem;
+  margin:0;
+}
+
+.final-chapter {
+  border:3px solid #5d7fd6;
+
+  background:linear-gradient(
+    180deg,
+    #19254a 0%,
+    #151d37 100%
+  );
+
+  box-shadow:
+    0 0 35px rgba(143,179,255,0.18),
+    0 0 80px rgba(143,179,255,0.08);
+}
+
+.final-chapter h2 {
+  color:#eef3ff;
+  font-size:2.5rem;
+  margin-top:0;
+  margin-bottom:25px;
+}
+
+.final-label {
+  color:#8fb3ff;
+  letter-spacing:4px;
+  text-transform:uppercase;
+  font-size:0.85rem;
+  font-weight:600;
+  margin-bottom:16px;
+}
+
+.final-chapter p {
+  line-height:2;
+}
+
+
+.loader {
+  height:100vh;
+  text-align:center;
+  display: flex;
+  flex-direction:column;
+  justify-content: center;
+  align-items: center;
+  gap:15px;
+  transition: opacity 1s;
+  
+}
+
+
+.bar {
+  width:50%;
+  height:12px;
+  background:#182344;
+  border-radius:20px;
+}
+
+.fill {
+  width:0%;
+  height:12px;
+  background:#8fb3ff;
+  border-radius:20px;
+} 
+
+.hero-title {
+  font-family:'Lora', serif;
+  font-size:3.2rem;
+  font-weight:600;
+  color:#eef3ff;
+  text-align:center;
+
+  max-width:900px;
+  margin:60px auto 20px;
+  
+
+  line-height:1.15;
+  letter-spacing:0;
+}
+
+.hero-subtitle {
+  color:#c9d5ff;
+  font-size:1.05rem;
+
+  max-width:800px;
+
+  margin:12px auto;
+
+  text-align:center;
+  line-height:1.7;
+}
+
+.zoom {
+    transition: transform .2s;
+}
+
+.zoom:hover {
+    transform: scale(1.02);
+}
+
+</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body style="
+font-size:16px;
+font-family:'Plus Jakarta Sans', sans-serif;
+background:
+radial-gradient(circle at top, #1b2b59 0%, #0b1020 35%);
+">
+
+<div class="loader" id="loader" style="text-align:center;color:#eef3ff">
+<h2 style="font-size:4em;margin: 0;">INITIALISING...</h2>
+<p style="font-size:2em; color:#8fb3ff;margin: 0;">Just 30 more mins...</p>
+	<div class="bar">
+	  <div class="fill" id="fill">
+    	  </div>
+	</div>
+
+</div>
+
+<div id="site">
+
+<h1 class="hero-title">
+  Do You Have a Few Minutes?
+</h1>
+
+<p class="hero-subtitle">
+  This might take slightly longer than usual.
+</p>
+
+<p class="hero-subtitle">
+  The chapters below are a collection of memories, conversations and some of the moments I'll remember most — and the role you played in them.
+</p>
+
+<br>
+
+<div class="chapter zoom" onclick = "toggleMessage('secret')">
+
+  <h2>Tutor - From Year 9</h2>
+
+  <p id="secret" style="height:0px; overflow: hidden; transition:height 0.3s;">Parks, competitions and form time; a fairly ordinary start to what turned out to be a memorable few years.</p>
+
+</div>
+
+<div>
+
+
+<script>
+  function toggleMessage(id) { 
+    let secret = document.getElementById(id)
+    
+    if (secret.style.height == "0px") {
+	secret.style.height = secret.scrollHeight + "px"    
+    }
+
+    else {
+      	secret.style.height = "0px"
+    }
+
+}
+
+let fill = document.getElementById("fill") 
+let loader = document.getElementById("loader")
+let site = document.getElementById("site")
+site.style.display = "none";
+let progress = 0
+
+function something() {
+  progress += 1
+  fill.style.width = progress + "%"
+  if (progress > 100) {
+     clearInterval(timer)
+     loader.style.opacity = "0";
+     setTimeout(function() {
+       loader.style.display = "none";
+       site.style.display = "block";
+     }, 1000)
+  }
+}
+
+let timer = setInterval (something, 100)
+
+</script>
+
+<div class="chapter zoom" onclick = "toggleMessage('secret2')">
+<h2>The First Step: Asking (attempt 16)</h2>
+<p id="secret2" style="height:0px; overflow: hidden; transition:height 0.3s;">I never actually told you this.<br><br>For a while, I kept trying to ask if we could talk. <br><br> Every time I got close, I changed my mind.<br><br>
+Attempt 1.<br><br>
+Attempt 2.<br><br>
+Attempt 3.<br><br>
+...<br><br>
+Attempt 15.<br><br>
+Most of them never made it past my own head.<br><br>
+Attempt 16 became an email.<br><br>
+I'm glad I sent it.
+</p>
+</div>
+
+<div class="chapter zoom" onclick = "toggleMessage('secret3')">
+<h2>Computer Science – 11B</h2>
+<p id="secret3" style="height:0px; overflow: hidden; transition:height 0.3s;">Three years of fun, frustration over syntax errors, and several lessons spent trying to work out how to spell "erroneous".<br><br> Not to mention the countless reminders that you got an A* in GCSE Maths, or the many bets made on how many Grade 9s we’d end up with – even if you never agreed to shake on any of them.<br><br> And despite changing your answer every time you were asked who your favourite class was, I’m fairly confident we stole the title.<br><br> Although, in hindsight, repeatedly questioning your ability to spell "permanently" may not have been our finest moment.
+</p>
+</div>
+
+<div class="chapter zoom" onclick = "toggleMessage('secret4')">
+<h2>DofE 2025</h2>
+<p id="secret4" style="height:0px; overflow: hidden; transition:height 0.3s;">Two days of tears, pain and intense heat.<br><br> Somehow, they also became two days of unforgettable memories.<br><br> Thank you for helping us find our way back every time we got lost — sometimes quite literally.<br><br> P.S. Thanks for letting our group use the AC in your car. It quickly became our motivation to reach the next checkpoint, making it all the more devastating when we discovered the car wasn't there.
+</p>
+</div>
+
+<div class="chapter zoom" onclick = "toggleMessage('secret5')">
+<h2>October Mocks</h2>
+<p id="secret5" style="height:0px; overflow: hidden; transition:height 0.3s;">The first real test of Year 11.<br><br> While I was busy turning revision into an endurance sport, you were busy reminding me that mocks were only practice.<br><br> It was also where "little and often" first appeared — a piece of advice I would end up hearing many more times.
+</p>
+</div>
+
+<div class="chapter zoom" onclick = "toggleMessage('secret6')">
+<h2>January Mocks</h2>
+<p id="secret6" style="height:0px; overflow: hidden; transition:height 0.3s;">The second set of mocks.<br><br> I was convinced the results could have been better, focusing more on the grades I missed than the ones I achieved.<br><br> Meanwhile, you seemed far more interested in the ones I achieved.<br><br> The pressure may have increased, but your perspective never seemed to change, nor did your insistence that there was still time
+</p>
+</div>
+
+<div class="chapter zoom" onclick = "toggleMessage('secret7')">
+<h2>April -  When things got intense</h2>
+<p id="secret7" style="height:0px; overflow: hidden; transition:height 0.3s;">As the pressure of GCSE season continued to build, so did the number of reasons I thought I wouldn't get through it.<br><br> Fortunately, you never seemed to run out of reasons to remind me that I would.
+</p>
+</div>
+
+<div class="chapter zoom" onclick = "toggleMessage('secret8')">
+<h2>GCSE Season</h2>
+<p id="secret8" style="height:0px; overflow: hidden; transition:height 0.3s;">The final stretch.<br><br> By this point, "little and often" and reminders to actually rest had become a regular part of life – not that I always took the advice.<br><br> While my confidence seemed to fluctuate with every exam, yours never really did.<br><br> You celebrated achievements I dismissed, translated my "fine" into "good", and my "good" into something worth being proud of.<br><br> Most importantly, you never let grades become the measure of my worth — even when I struggled not to.<br><br> While I focused on the hours, the sleepless nights, and the results, you focused on the months of work that came before them.<br><br> Whenever I lost sight of the finish line, you were usually there to point it out again.<br><br> And of course, despite my unwavering love for Geography, you somehow managed to keep my spirits up throughout it all.
+</p>
+</div>
+
+<div class="chapter zoom" onclick = "toggleMessage('secret9')">
+<h2>The Constant </h2>
+<p id="secret9" style="height:0px; overflow: hidden; transition:height 0.3s;">Through tutor time, Computer Science lessons, DofE and GCSEs, some things never seemed to change.<br><br> B104 and LeBron MacDonald were among them.<br><br> So was my answer to how every exam went: "Fine."<br><br> And so was the answer whenever I asked, "Can I talk to you about something?": "Of course."<br><br> You always seemed to find the time when it mattered most.
+</p>
+</div>
+
+
+
+<div class="chapter zoom final-chapter" onclick="toggleMessage('secret10')">
+
+  <p class="final-label">Final Chapter</p>
+
+  <h2>One Last Thing...</h2>
+
+  <p id="secret10" style="height:0px; overflow:hidden; transition:height 0.3s;">
+
+    When I thanked you last week, you said it had been fun and a pleasure.
+
+    <br><br>
+
+    I think that's something we can both agree on — unlike our definitions of what counts as "resting".
+
+    <br><br>
+
+    Thank you for the lessons, the support, and for never being convinced by the arguments I made against myself.
+
+    <br><br>
+
+    From tutor time and DofE to GCSE season and everything in between, thank you.
+
+    <br><br>
+
+    And thank you for tolerating a year of overthinking and my insistence that I was a much better liar than you ever gave me credit for.
+
+    <br><br>
+
+    It's been a pleasure too.
+
+  </p>
+
+</div>
+
+</body>
+
+</html>
